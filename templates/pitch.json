@@ -1,0 +1,41 @@
+{
+  "_comment": "Edit freely. {placeholders} are filled per lead. Variants are picked deterministically per recipient so every builder gets a different-looking email, and re-runs stay consistent.",
+  "sender": {
+    "name": "Arish Singh",
+    "company": "Cosci",
+    "title": "Founder",
+    "phone": "",
+    "website": "",
+    "calendar": ""
+  },
+  "subjects": [
+    "Buyer enquiries for your {locality} project",
+    "{short} — site visits from {district} buyers",
+    "Question about how {short} gets its buyer leads",
+    "{district} property buyers — a quick idea for {short}",
+    "Filling site visits for {short}"
+  ],
+  "openers": [
+    "I came across {company} while looking at developers active around {locality}, {district}.",
+    "I was going through {district} developers this week and {company} stood out — {locality} is a strong pocket right now.",
+    "Saw {company}'s work in {locality} and wanted to reach out directly.",
+    "{company} came up while I was mapping out {category_phrase} in {district}."
+  ],
+  "pitch": [
+    "We run buyer-acquisition campaigns for residential developers — Meta and Google ads built around the actual project, with every enquiry qualified on a call before it reaches your sales team. You get booked site visits, not a spreadsheet of cold numbers.",
+    "Cosci handles the top of the funnel for developers: targeted ad campaigns, landing pages per project, and a team that calls and qualifies every enquiry so your sales staff only speaks to buyers worth their time.",
+    "We help developers turn ad spend into booked site visits — campaigns aimed at genuine buyers in the catchment, enquiries screened for budget and intent, and handed over the same day they come in."
+  ],
+  "proof": [
+    "Most developers we work with see their cost per booked site visit drop meaningfully within the first 45 days.",
+    "We work on a small number of projects at a time so each one gets real attention rather than a templated campaign.",
+    "Everything is tracked per project, so you can see exactly what each enquiry and each site visit cost you."
+  ],
+  "cta": [
+    "Would a short call this week make sense? Happy to walk you through what we would do for a {locality} project specifically.",
+    "If it is relevant, I can put together a quick plan for one of your {locality} projects — no cost, just to show the approach. Worth a 15-minute call?",
+    "Open to a quick call? I can share what has worked for similar {district} projects and you can decide if it fits."
+  ],
+  "signoff": ["Best regards", "Thanks", "Best"],
+  "footer": "You are receiving this because {company} is listed publicly as a developer in {district}. Reply with \"no thanks\" and I will not follow up."
+}

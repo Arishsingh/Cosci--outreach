@@ -1,0 +1,21 @@
+{
+  "name": "cosci-outreach-desktop",
+  "version": "1.0.0",
+  "description": "Desktop app that reads a builder leads PDF and sends a personalised cold email to every builder in it.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/run.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "nodemailer": "^6.9.14",
+    "pdf-parse": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^30.5.1"
+  }
+}

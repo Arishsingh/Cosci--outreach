@@ -1,0 +1,2 @@
+# One email or whole domain per line. Anyone listed here is never mailed.
+# Add addresses that reply "no thanks", plus any client or personal domains.

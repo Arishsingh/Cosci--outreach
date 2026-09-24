@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+  <title>Cosci Outreach</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">COSCI OUTREACH<small id="source">no leads loaded</small></div>
+    <div class="topbar-actions">
+      <button id="import" class="primary">Add PDF</button>
+      <button id="account" class="ghost">Account</button>
+      <button id="export" class="ghost">Export CSV</button>
+      <button id="reset" class="ghost">Reset</button>
+      <button id="stop" class="danger" hidden>Stop</button>
+      <button id="start" class="send">Send to all</button>
+    </div>
+  </div>
+
+  <div class="statusbar">
+    <span class="chip">builders <b id="c-total">0</b></span>
+    <span class="chip">to send <b id="c-queued">0</b></span>
+    <span class="chip done">sent <b id="c-sent">0</b></span>
+    <span class="chip err">failed <b id="c-failed">0</b></span>
+    <span class="chip live" id="c-live" hidden>idle</span>
+    <span class="statusmsg" id="statusmsg">Add a leads PDF to begin.</span>
+  </div>
+
+  <div class="body">
+    <div class="col leads">
+      <div class="colhead">
+        <span class="title">Builders</span>
+        <div class="row">
+          <button id="addLead" class="mini">+ Add builder</button>
+          <input id="filter" class="filterbox" placeholder="filter…" />
+        </div>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead>
+            <tr><th>Builder</th><th>Where</th><th>Email</th><th>Phone</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="col side">
+      <div class="colhead">
+        <span class="title">The email</span>
+        <div class="row">
+          <span class="poolcount">showing</span>
+          <select id="previewpick" class="filterbox wide"></select>
+        </div>
+      </div>
+
+      <div class="editor">
+        <div class="field">
+          <label>Subject</label>
+          <input id="subject" placeholder="Buyer enquiries for your {{locality}} project" />
+        </div>
+
+        <div class="field grow">
+          <div class="varbar">
+            <span class="varlabel">insert</span>
+            <button class="chipbtn" data-var="greeting">greeting</button>
+            <button class="chipbtn" data-var="company">company</button>
+            <button class="chipbtn" data-var="short">short name</button>
+            <button class="chipbtn" data-var="locality">locality</button>
+            <button class="chipbtn" data-var="district">district</button>
+            <button class="chipbtn" data-var="signature">signature</button>
+          </div>
+          <textarea id="body" spellcheck="true"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Footer — same line for everyone</label>
+          <textarea id="footer" rows="2"></textarea>
+        </div>
+
+        <div class="previewbox">
+          <div class="previewhead">
+            <span>Preview — <b id="p-to"></b></span>
+            <button id="sendtest" class="mini ghost">Send this to myself</button>
+          </div>
+          <div class="psubject" id="p-subject"></div>
+          <div class="pbody" id="p-body"></div>
+        </div>
+      </div>
+
+      <div class="logwrap">
+        <div class="colhead">
+          <span class="title">Log</span>
+          <button id="clearlog" class="mini ghost">clear</button>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="addModal" hidden>
+    <div class="modalbox narrow">
+      <div class="modalhead">
+        <span>Add builder</span>
+        <button class="mini ghost" id="closeAdd">close</button>
+      </div>
+      <div class="modalbody">
+        <div class="field">
+          <label>Email — the only one required</label>
+          <textarea id="a-email" rows="2" placeholder="sales@builder.com"></textarea>
+        </div>
+        <p class="hint">
+          Paste several at once — one per line or comma separated — and each becomes its own row.
+          The fields below are then skipped, since they would only fit one of them.
+        </p>
+        <div class="grid2">
+          <div class="field"><label>Builder name</label><input id="a-company" placeholder="from the domain if left blank" /></div>
+          <div class="field"><label>Phone</label><input id="a-phone" placeholder="98765 43210" /></div>
+          <div class="field"><label>Locality — {{locality}}</label><input id="a-locality" placeholder="Miramar" /></div>
+          <div class="field"><label>District — {{district}}</label><input id="a-district" placeholder="Panaji" /></div>
+        </div>
+        <div class="row end">
+          <button id="saveLead" class="primary">Add to list</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="accountModal" hidden>
+    <div class="modalbox">
+      <div class="modalhead">
+        <span>Account</span>
+        <button class="mini ghost" id="closeAccount">close</button>
+      </div>
+      <div class="modalbody">
+        <div class="sectionhead">Gmail</div>
+        <p class="hint">
+          <b>An App Password, not your login password.</b> Google Account → Security →
+          2-Step Verification → App passwords. Stored on this machine only.
+        </p>
+        <div class="grid2">
+          <div class="field"><label>Gmail address</label><input id="smtpUser" placeholder="you@gmail.com" /></div>
+          <div class="field"><label>App password</label><input id="smtpPass" type="password" placeholder="16 characters" /></div>
+          <div class="field"><label>SMTP host</label><input id="smtpHost" /></div>
+          <div class="field"><label>Port</label><input id="smtpPort" type="number" /></div>
+        </div>
+        <div class="row end"><button id="verify">Test connection</button></div>
+
+        <div class="sectionhead">Signature</div>
+        <div class="grid2">
+          <div class="field"><label>Your name</label><input id="senderName" placeholder="Arish Singh" /></div>
+          <div class="field"><label>Title</label><input id="senderTitle" /></div>
+          <div class="field"><label>Company</label><input id="senderCompany" /></div>
+          <div class="field"><label>Phone</label><input id="senderPhone" /></div>
+          <div class="field"><label>Website</label><input id="website" /></div>
+          <div class="field"><label>Reply-to (optional)</label><input id="replyTo" /></div>
+        </div>
+
+        <div class="sectionhead">Sending pace</div>
+        <div class="grid2">
+          <div class="field"><label>Seconds between emails</label><input id="gapSeconds" type="number" min="0" /></div>
+          <div class="field"><label>Max emails per run</label><input id="dailyLimit" type="number" min="1" /></div>
+        </div>
+        <p class="hint">The gap is jittered ±40%. Gmail allows roughly 500 recipients a day.</p>
+
+        <div class="sectionhead">Never email</div>
+        <div class="row">
+          <input id="suppressInput" placeholder="address or whole domain" />
+          <button id="suppressAdd">Add</button>
+        </div>
+        <div class="pills" id="suppressList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+  <script src="renderer.js"></script>
+</body>
+</html>
